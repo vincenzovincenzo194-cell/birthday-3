@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Sai Chandana ❤️</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff9ec4,#ffc3d1,#ffd9e8);
+      font-family:'Poppins',sans-serif;
+      position:relative;
+    }
+
+    /* Animated background glow */
+    body::before{
+      content:"";
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:rgba(255,255,255,0.15);
+      border-radius:50%;
+      filter:blur(80px);
+      animation:moveGlow 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes moveGlow{
+      from{
+        transform:translate(-100px,-50px);
+      }
+      to{
+        transform:translate(100px,80px);
+      }
+    }
+
+    .container{
+      position:relative;
+      z-index:2;
+      width:90%;
+      max-width:600px;
+      padding:35px;
+      border-radius:30px;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter:blur(12px);
+      box-shadow:0 10px 40px rgba(0,0,0,0.15);
+      text-align:center;
+      color:white;
+      animation:fadeIn 2s ease;
+    }
+
+    h1{
+      font-family:'Pacifico',cursive;
+      font-size:3.5rem;
+      margin-bottom:15px;
+      color:white;
+      text-shadow:0 4px 15px rgba(255,255,255,0.5);
+      animation:floatText 3s ease-in-out infinite;
+    }
+
+    @keyframes floatText{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-8px);
+      }
+    }
+
+    .name{
+      color:#ffeff5;
+      font-size:2rem;
+      letter-spacing:2px;
+      margin-bottom:18px;
+      font-weight:600;
+    }
+
+    p{
+      font-size:1.15rem;
+      line-height:1.8;
+      margin-bottom:30px;
+      color:#fffdfd;
+    }
+
+    button{
+      padding:15px 35px;
+      border:none;
+      border-radius:50px;
+      background:white;
+      color:#ff4f81;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.4s;
+      box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    button:hover{
+      transform:scale(1.08);
+      background:#fff0f5;
+    }
+
+    /* Cute message card */
+    .message-box{
+      margin-top:25px;
+      display:none;
+      animation:popup 0.8s ease;
+    }
+
+    .message-card{
+      background:rgba(255,255,255,0.2);
+      padding:25px;
+      border-radius:25px;
+      backdrop-filter:blur(10px);
+      box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .kitten{
+      font-size:5rem;
+      animation:bounce 2s infinite;
+    }
+
+    @keyframes bounce{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-12px);
+      }
+    }
+
+    .wish{
+      margin-top:15px;
+      font-size:1.1rem;
+      line-height:1.7;
+      color:white;
+    }
+
+    @keyframes popup{
+      from{
+        opacity:0;
+        transform:scale(0.5);
+      }
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    /* Floating hearts */
+    .heart{
+      position:absolute;
+      color:white;
+      font-size:25px;
+      animation:floatUp 8s linear infinite;
+      opacity:0.7;
+    }
+
+    .heart:nth-child(1){ left:10%; animation-duration:7s; }
+    .heart:nth-child(2){ left:30%; animation-duration:9s; }
+    .heart:nth-child(3){ left:50%; animation-duration:8s; }
+    .heart:nth-child(4){ left:70%; animation-duration:10s; }
+    .heart:nth-child(5){ left:90%; animation-duration:6s; }
+
+    @keyframes floatUp{
+      from{
+        transform:translateY(100vh);
+      }
+      to{
+        transform:translateY(-120vh);
+      }
+    }
+
+    canvas{
+      position:fixed;
+      top:0;
+      left:0;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:scale(0.8);
+      }
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    @media(max-width:600px){
+
+      h1{
+        font-size:2.5rem;
+      }
+
+      .name{
+        font-size:1.4rem;
+      }
+
+      p{
+        font-size:1rem;
+      }
+
+      button{
+        width:100%;
+      }
+
+      .kitten{
+        font-size:4rem;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Confetti -->
+  <canvas id="confetti"></canvas>
+
+  <!-- Floating Hearts -->
+  <div class="heart">💖</div>
+  <div class="heart">💕</div>
+  <div class="heart">💗</div>
+  <div class="heart">💘</div>
+  <div class="heart">❤️</div>
+
+  <div class="container">
+
+    <h1>Happy Birthday</h1>
+
+    <div class="name">SAI CHANDANA ❤️</div>
+
+    <p>
+      To the most beautiful girl in my life ✨<br>
+      May your smile always shine brighter than the stars,
+      and may your life be filled with endless happiness,
+      love, success, and magical moments 💕
+    </p>
+
+    <button onclick="showWish()">
+      Click For Wishes 🎁
+    </button>
+
+    <!-- Hidden Cute Kitten Surprise -->
+    <div class="message-box" id="messageBox">
+
+      <div class="message-card">
+
+        <div class="kitten">🐱🎀</div>
+
+        <div class="wish">
+          Happy Birthday da cutieee ❤️<br><br>
+          You are the cutest part of my world,
+          and I’m so lucky to have you in my life 🥺💕<br><br>
+          May this year bring you unlimited smiles,
+          dreams come true, and lots of love from me forever 💖🌹
+Meeting you was the best thing that ever happened in my life. You entered my world like a blessing and filled it with love, laughter, and positivity. Your smile is honestly my favorite thing in the world, and seeing you happy makes me happy too. I want to thank you for every small thing you do for me, for every late-night conversation, every caring message, and every moment you stayed by my side. On your special day, I just want you to feel loved, appreciated, and celebrated because you deserve nothing less. I promise to love you, respect you, and stand with you through every phase of life. Happy Birthday to the girl who owns my heart completely. ❤️✨... LOVEE YOUU SOOOOOO MUCHH BANGARAMMM..!!! 😚😘🥰💖💕❤️😍
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function showWish(){
+      document.getElementById("messageBox").style.display = "block";
+    }
+
+    // Confetti Animation
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confetti = [];
+
+    for(let i=0;i<200;i++){
+      confetti.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height-canvas.height,
+        r:Math.random()*6+2,
+        d:Math.random()*200,
+        color:`hsl(${Math.random()*360},100%,60%)`,
+        tilt:Math.random()*10-10
+      });
+    }
+
+    function drawConfetti(){
+
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      confetti.forEach(c=>{
+
+        ctx.beginPath();
+        ctx.lineWidth=c.r;
+        ctx.strokeStyle=c.color;
+
+        ctx.moveTo(c.x+c.tilt,c.y);
+        ctx.lineTo(c.x,c.y+c.tilt+c.r);
+
+        ctx.stroke();
+      });
+
+      updateConfetti();
+    }
+
+    function updateConfetti(){
+
+      confetti.forEach(c=>{
+
+        c.y += Math.cos(c.d)+2+c.r/2;
+        c.x += Math.sin(c.d);
+
+        if(c.y > canvas.height){
+
+          c.y = -20;
+          c.x = Math.random()*canvas.width;
+        }
+      });
+    }
+
+    function animate(){
+
+      drawConfetti();
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    window.addEventListener("resize",()=>{
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+  </script>
+
+</body>
+</html>
